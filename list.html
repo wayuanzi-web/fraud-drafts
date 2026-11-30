@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全部例稿一覽</title><meta name="robots" content="noindex">
+<style>
+:root{--bg:#f6f5f1;--panel:#fff;--ink:#222;--mute:#6b6b6b;--line:#dcd9d0;--acc:#1f4e79;--blank:#fff1a8;--choice:#ffd9b3;--def:#e3eefc;--note:#f1efe8;--warn:#fde8e6;--warnink:#9b1c12}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1b1d;--panel:#252528;--ink:#e8e6e1;--mute:#a09d97;--line:#3a3a3e;--acc:#8ab4e8;--blank:#5a4d00;--choice:#5c3510;--def:#1f3352;--note:#2e2d2a;--warn:#4a1d19;--warnink:#ffb4aa}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+header{padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;color:var(--acc)}
+header small{color:var(--mute)}
+main{display:grid;grid-template-columns:340px 1fr;gap:0;min-height:calc(100vh - 50px)}
+@media (max-width:860px){main{grid-template-columns:1fr}}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:12px 16px;overflow:auto;max-height:calc(100vh - 50px);position:sticky;top:0}
+@media (max-width:860px){aside{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}}
+fieldset{border:0;margin:0 0 14px;padding:0}
+legend{font-weight:700;margin-bottom:4px;font-size:14px}
+label{display:flex;gap:6px;align-items:flex-start;padding:2px 0;cursor:pointer}
+label.off{opacity:.4;cursor:not-allowed}
+select,input[type=text],input[type=number]{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.hint{color:var(--mute);font-size:13px}
+section.out{padding:16px;min-width:0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+button{font:inherit;padding:6px 12px;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc)}
+button:active{transform:translateY(1px)}
+.warn{background:var(--warn);color:var(--warnink);padding:8px 12px;border-radius:6px;margin-bottom:10px}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-bottom:12px}
+.sec h2{font-size:14px;margin:0;padding:6px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.sec h2 button{padding:2px 10px;font-size:13px}
+.txt{padding:10px 12px;white-space:pre-wrap;word-break:break-all;font-family:"Noto Sans Mono CJK TC","MingLiU","細明體","Noto Serif TC",monospace;font-size:15px;line-height:1.55;overflow-x:auto}
+.txt i.g{display:inline-block;width:1em;text-align:center;font-style:normal;overflow:hidden;vertical-align:top}
+.b{background:var(--blank);border-radius:2px}
+.c{background:var(--choice);border-radius:2px}
+.d{background:var(--def);border-bottom:1px dashed var(--acc)}
+.notes{padding:6px 12px 10px;border-top:1px dashed var(--line);background:var(--note);font-size:13px;color:var(--mute);border-radius:0 0 8px 8px}
+.notes div{margin:2px 0}
+.legend span{padding:0 6px;margin-right:6px;border-radius:3px}
+.toast{position:fixed;bottom:16px;right:16px;background:var(--acc);color:#fff;padding:8px 14px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+nav{columns:2;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin-bottom:16px}
+nav a{color:var(--acc);display:block}
+h3{margin:28px 0 8px;color:var(--acc)}
+</style></head><body>
+<header><h1>全部例稿一覽</h1><small>14 種角色 × 4 種書類，都以「被害人2人以上、115年1月23日以後、無加重」為準。加重、未遂、自白等變化請到 <a href="index.html">選單</a> 勾選。</small></header>
+<div class="wrap"><nav id="toc"></nav><div id="all"></div></div>
+<script src="fraud.js"></script>
+<script>
+const F=window.Fraud;
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function markGrid(line){let o='',b=false;for(const ch of line.replace(/«|»/g,'')){if(ch==='【')b=true;o+=`<i class="g${b?' b':''}">${esc(ch)}</i>`;if(ch==='】')b=false;}return o;}
+function markLine(t){return esc(t).replace(/«([^»]*)»/g,'<span class="d">$1</span>').replace(/【[^】]*】/g,m=>`<span class="b">${m}</span>`).replace(/｛[^｝]*｝/g,m=>`<span class="c">${m}</span>`);}
+const mark=t=>t.split('\n').map(l=>/^[┌│├└]/.test(l)?markGrid(l):markLine(l)).join('\n');
+let toc='',all='',n=0;
+F.ROLES.forEach(r=>F.DOCS.forEach(d=>{n++;const id='x'+n;
+ const o=F.assemble({doc:d.id,role:r.id,period:'P2',opts:{multi:true},aggr:{},accounts:1,np:{},rebut:{}});
+ toc+=`<a href="#${id}">${n}. ${esc(r.name)}｜${esc(d.name)}</a>`;
+ all+=`<h3 id="${id}">${n}. ${esc(r.name)}｜${esc(d.name)}</h3>`+o.warnings.map(w=>`<div class="warn">⚠ ${esc(w)}</div>`).join('')+o.sections.map(x=>`<div class="sec"><h2>${esc(x.title)}</h2><div class="txt">${mark(x.text)}</div>${x.notes.length?`<div class="notes">${x.notes.map(m=>`<div>${markLine(m)}</div>`).join('')}</div>`:''}</div>`).join('');
+}));
+document.getElementById('toc').innerHTML=toc;document.getElementById('all').innerHTML=all;
+</script></body></html>

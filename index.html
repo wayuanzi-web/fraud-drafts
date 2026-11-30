@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>詐欺例稿選單</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f6f5f1;--panel:#fff;--ink:#222;--mute:#6b6b6b;--line:#dcd9d0;--acc:#1f4e79;--blank:#fff1a8;--choice:#ffd9b3;--def:#e3eefc;--note:#f1efe8;--warn:#fde8e6;--warnink:#9b1c12}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1b1d;--panel:#252528;--ink:#e8e6e1;--mute:#a09d97;--line:#3a3a3e;--acc:#8ab4e8;--blank:#5a4d00;--choice:#5c3510;--def:#1f3352;--note:#2e2d2a;--warn:#4a1d19;--warnink:#ffb4aa}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+header{padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;color:var(--acc)}
+header small{color:var(--mute)}
+main{display:grid;grid-template-columns:340px 1fr;gap:0;min-height:calc(100vh - 50px)}
+@media (max-width:860px){main{grid-template-columns:1fr}}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:12px 16px;overflow:auto;max-height:calc(100vh - 50px);position:sticky;top:0}
+@media (max-width:860px){aside{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}}
+fieldset{border:0;margin:0 0 14px;padding:0}
+legend{font-weight:700;margin-bottom:4px;font-size:14px}
+label{display:flex;gap:6px;align-items:flex-start;padding:2px 0;cursor:pointer}
+label.off{opacity:.4;cursor:not-allowed}
+select,input[type=text],input[type=number]{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.hint{color:var(--mute);font-size:13px}
+section.out{padding:16px;min-width:0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+button{font:inherit;padding:6px 12px;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc)}
+button:active{transform:translateY(1px)}
+.warn{background:var(--warn);color:var(--warnink);padding:8px 12px;border-radius:6px;margin-bottom:10px}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-bottom:12px}
+.sec h2{font-size:14px;margin:0;padding:6px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.sec h2 button{padding:2px 10px;font-size:13px}
+.txt{padding:10px 12px;white-space:pre-wrap;word-break:break-all;font-family:"Noto Sans Mono CJK TC","MingLiU","細明體","Noto Serif TC",monospace;font-size:15px;line-height:1.55;overflow-x:auto}
+.txt i.g{display:inline-block;width:1em;text-align:center;font-style:normal;overflow:hidden;vertical-align:top}
+.b{background:var(--blank);border-radius:2px}
+.c{background:var(--choice);border-radius:2px}
+.d{background:var(--def);border-bottom:1px dashed var(--acc)}
+.notes{padding:6px 12px 10px;border-top:1px dashed var(--line);background:var(--note);font-size:13px;color:var(--mute);border-radius:0 0 8px 8px}
+.notes div{margin:2px 0}
+.legend span{padding:0 6px;margin-right:6px;border-radius:3px}
+.toast{position:fixed;bottom:16px;right:16px;background:var(--acc);color:#fff;padding:8px 14px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header><h1>詐欺例稿選單</h1><small><a href="list.html" style="color:var(--acc)">全部例稿一覽</a>　選完右邊就出例稿，按「複製」貼進漢書。不連網、不用 AI，不存任何資料。</small></header>
+<main>
+<aside id="side">
+  <fieldset><legend>1. 書類</legend><select id="doc"></select></fieldset>
+  <fieldset><legend>2. 被告角色</legend><select id="role"></select></fieldset>
+  <fieldset><legend>3. 行為時間</legend>
+    <input type="text" id="date" placeholder="輸入行為日，例如 115/3/22，會自動選時期">
+    <div class="hint" id="dateMsg"></div>
+    <select id="period" style="margin-top:6px"></select>
+    <div class="hint" id="periodNote"></div>
+  </fieldset>
+  <fieldset id="fsAggr"><legend>4. 加重態樣（可複選）</legend><div id="aggr"></div></fieldset>
+  <fieldset id="fs43"><legend>5. 詐欺犯罪危害防制條例第43條（金額）</legend><select id="art43"></select></fieldset>
+  <fieldset><legend>6. 案情</legend><div id="opts"></div>
+    <div id="accWrap" style="margin-top:6px"><span class="hint">交付帳戶數</span>
+      <select id="accounts"><option value="1">1個</option><option value="2">2個</option><option value="3">3個以上（另列附表一）</option></select></div>
+  </fieldset>
+  <fieldset id="fsRebut"><legend>7. 被告辯解與反駁（起訴、否認時）</legend><div id="rebut"></div></fieldset>
+  <fieldset id="fsNp"><legend>7. 不起訴理由（可複選）</legend><div id="np"></div></fieldset>
+  <fieldset><legend>8. 版面</legend>
+    <div class="row"><div><span class="hint">每行字數（表格寬）</span><input type="number" id="lineW" min="24" max="60" value="40"></div>
+    <div><span class="hint">附表方向</span><select id="vertical"><option value="auto">自動（欄多改直式）</option><option value="h">橫式</option><option value="v">直式</option></select></div></div>
+  </fieldset>
+  <p class="hint">例稿依基隆地檢起訴書與法院確定判決常用文字整理，人名一律以○○代替。送出前請逐句核對案情。</p>
+</aside>
+<section class="out">
+  <div class="bar">
+    <button id="copyAll">複製全文</button>
+    <button class="ghost" id="copyNoTbl">複製全文（不含附表）</button>
+    <span class="legend hint"><span class="b">【　】要填</span><span class="c">｛甲／乙｝擇一</span><span class="d">預設文字，可改</span>灰框＝說明，不會複製</span>
+  </div>
+  <div id="warns"></div>
+  <div id="secs"></div>
+</section>
+</main>
+<div class="toast" id="toast">已複製</div>
+<script src="fraud.js"></script>
+<script>
+(function(){
+const F = window.Fraud;
+const $ = (id) => document.getElementById(id);
+const st = { doc:'indict', role:'help_account', period:'P2', opts:{}, aggr:{}, art43:'', accounts:1, rebut:{}, np:{}, lineW:40, vertical:'auto' };
+F.OPTS.forEach(o => { if (o.def) st.opts[o.id] = true; });
+try { const sv = JSON.parse(localStorage.getItem('fraudSel') || 'null'); if (sv) Object.assign(st, sv); } catch (e) {}
+
+const fill = (sel, arr) => { sel.innerHTML = arr.map(x => `<option value="${x.id}">${x.name}</option>`).join(''); };
+fill($('doc'), F.DOCS); fill($('role'), F.ROLES); fill($('period'), F.PERIODS); fill($('art43'), F.ART43);
+const boxes = (el, arr, key) => { el.innerHTML = arr.map(x => `<label data-id="${x.id}"><input type="checkbox" data-k="${key}" value="${x.id}"><span>${x.name}</span></label>`).join(''); };
+boxes($('aggr'), F.AGGR, 'aggr'); boxes($('opts'), F.OPTS, 'opts'); boxes($('rebut'), F.REBUT, 'rebut'); boxes($('np'), F.NONPROS, 'np');
+
+function kind(){ return (F.ROLES.find(r => r.id === st.role) || F.ROLES[0]).kind; }
+function sync(){
+  $('doc').value = st.doc; $('role').value = st.role; $('period').value = st.period; $('art43').value = st.art43 || '';
+  $('accounts').value = String(st.accounts); $('lineW').value = st.lineW; $('vertical').value = st.vertical;
+  const r = F.ROLES.find(x => x.id === st.role) || F.ROLES[0];
+  const gang = ['gang','leader'].includes(r.kind);
+  document.querySelectorAll('input[type=checkbox]').forEach(cb => {
+    const k = cb.dataset.k; cb.checked = !!(st[k] && st[k][cb.value]);
+    let ok = true;
+    if (k === 'aggr') { const a = F.AGGR.find(x => x.id === cb.value); ok = gang && !(a.p2 && st.period !== 'P2') && !(a.p12 && st.period === 'P0'); }
+    if (k === 'opts') { const o = F.OPTS.find(x => x.id === cb.value); ok = !o.gangOnly || gang;
+      if (cb.value === 'forgery') ok = r.id === 'face';
+      if (cb.value === 'priceAcct') ok = !!(r.acct || r.phone);
+      if (cb.value === 'deny' && st.doc !== 'indict') ok = false;
+      if (cb.value === 'pubdoc') ok = gang && ['face','coin'].includes(r.id);
+      if (cb.value === 'attempt') ok = (r.kind === 'help' && !r.phone) || ['face','coin'].includes(r.id);
+      if (cb.value === 'org' && r.kind === 'leader') ok = false;
+      if (cb.value === 'recid' && st.doc === 'defer') ok = false; }
+    if (k === 'np') { const x = F.NONPROS.find(y => y.id === cb.value); ok = x.kinds.includes(r.kind); }
+    if (k === 'rebut') { const x = F.REBUT.find(y => y.id === cb.value); ok = x.kinds.includes(r.kind) && (cb.value !== 'phone' || !!r.phone) && !(cb.value === 'empty' && r.phone); }
+    if (!ok && st[k] && st[k][cb.value]) { delete st[k][cb.value]; cb.checked = false; }
+    cb.disabled = !ok; cb.parentElement.classList.toggle('off', !ok);
+  });
+  $('fsAggr').style.display = gang ? '' : 'none';
+  $('fs43').style.display = gang && st.period !== 'P0' && r.id !== 'bookcourier' ? '' : 'none';
+  const midOpt = $('art43').querySelector('option[value=mid]'); midOpt.disabled = st.period === 'P1';
+  if (st.period === 'P1' && st.art43 === 'mid') { st.art43 = ''; $('art43').value = ''; }
+  $('accWrap').style.display = r.acct ? '' : 'none';
+  $('fsRebut').style.display = st.doc === 'indict' && st.opts.deny ? '' : 'none';
+  $('fsNp').style.display = st.doc === 'nonpros' ? '' : 'none';
+  const p = F.PERIODS.find(x => x.id === st.period); $('periodNote').textContent = p ? p.note : '';
+}
+function esc(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function markGrid(line){
+  // 框線表：每個字固定 1em 寬，避免瀏覽器把框線字畫成半形而歪掉（只影響顯示，複製仍是原文）
+  let out = '', inB = false;
+  for (const ch of line.replace(/«|»/g, '')) {
+    if (ch === '【') inB = true;
+    out += `<i class="g${inB ? ' b' : ''}">${esc(ch)}</i>`;
+    if (ch === '】') inB = false;
+  }
+  return out;
+}
+function mark(t){
+  return t.split('\n').map(l => /^[┌│├└]/.test(l) ? markGrid(l) : markLine(l)).join('\n');
+}
+function markLine(t){
+  return esc(t).replace(/«([^»]*)»/g, '<span class="d">$1</span>').replace(/【[^】]*】/g, m => `<span class="b">${m}</span>`).replace(/｛[^｝]*｝/g, m => `<span class="c">${m}</span>`);
+}
+const clean = (t) => t.replace(/«|»/g, '');
+let cur = null;
+function render(){
+  const s = JSON.parse(JSON.stringify(st));
+  if (s.vertical === 'h') s.vertical = 'never';
+  cur = F.assemble(s);
+  $('warns').innerHTML = cur.warnings.map(w => `<div class="warn">⚠ ${esc(w)}</div>`).join('');
+  $('secs').innerHTML = cur.sections.map((x, i) => `<div class="sec"><h2>${esc(x.title)}<button class="ghost" data-i="${i}">複製</button></h2><div class="txt">${mark(x.text)}</div>${x.notes.length ? `<div class="notes">${x.notes.map(n => `<div>${mark(n)}</div>`).join('')}</div>` : ''}</div>`).join('');
+  try { localStorage.setItem('fraudSel', JSON.stringify(st)); } catch (e) {}
+}
+function update(){ sync(); render(); }
+
+async function copy(t){
+  t = clean(t);
+  try { await navigator.clipboard.writeText(t); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  const el = $('toast'); el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 1200);
+}
+$('copyAll').onclick = () => copy(cur.sections.map(x => x.text).join('\n'));
+$('copyNoTbl').onclick = () => copy(cur.sections.filter(x => x.title !== '附表').map(x => x.text).join('\n'));
+$('secs').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) copy(cur.sections[+b.dataset.i].text); });
+
+['doc','role','period','art43','vertical'].forEach(id => $(id).addEventListener('change', e => { st[id] = e.target.value; if (id === 'period') { $('date').value = ''; $('dateMsg').textContent = ''; } update(); }));
+$('accounts').addEventListener('change', e => { st.accounts = +e.target.value; update(); });
+$('lineW').addEventListener('change', e => { st.lineW = Math.max(24, Math.min(60, +e.target.value || 40)); update(); });
+$('date').addEventListener('input', e => { const v = e.target.value.trim(); const p = F.periodOf(v); $('dateMsg').textContent = !v ? '' : p ? '已依日期選好時期' : '看不懂這個日期，請寫成 115/3/22 或 1150322'; if (p) { st.period = p; update(); } });
+$('side').addEventListener('change', e => { const cb = e.target; if (cb.type !== 'checkbox') return; const k = cb.dataset.k; st[k] = st[k] || {}; st[k][cb.value] = cb.checked; update(); });
+update();
+})();
+</script>
+</body>
+</html>
