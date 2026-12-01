@@ -42,6 +42,17 @@ button:active{transform:translateY(1px)}
 .notes{padding:6px 12px 10px;border-top:1px dashed var(--line);background:var(--note);font-size:13px;color:var(--mute);border-radius:0 0 8px 8px}
 .notes div{margin:2px 0}
 .legend span{padding:0 6px;margin-right:6px;border-radius:3px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.count{font-size:13px;color:var(--mute)}
+.count b{color:var(--warnink)}
+details.help{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin-bottom:12px;font-size:14px}
+details.help summary{cursor:pointer;font-weight:700}
+details.help li{margin:2px 0}
+body.nonotes .notes{display:none}
+.txt i.g.h{color:transparent;position:relative}
+.txt i.g.h::after{content:'';position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--ink)}
+.jump{display:none;text-align:center;padding:10px;border-radius:6px;background:var(--acc);color:#fff;text-decoration:none;margin:8px 0}
+@media (max-width:860px){.jump{display:block}}
 .toast{position:fixed;bottom:16px;right:16px;background:var(--acc);color:#fff;padding:8px 14px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 </style>
@@ -70,14 +81,26 @@ button:active{transform:translateY(1px)}
     <div class="row"><div><span class="hint">每行字數（表格寬）</span><input type="number" id="lineW" min="24" max="60" value="40"></div>
     <div><span class="hint">附表方向</span><select id="vertical"><option value="auto">自動（欄多改直式）</option><option value="h">橫式</option><option value="v">直式</option></select></div></div>
   </fieldset>
+  <a href="#out" class="jump">選好了，看例稿 ↓</a>
   <p class="hint">例稿依基隆地檢起訴書與法院確定判決常用文字整理，人名一律以○○代替。送出前請逐句核對案情。</p>
 </aside>
-<section class="out">
+<section class="out" id="out">
   <div class="bar">
     <button id="copyAll">複製全文</button>
     <button class="ghost" id="copyNoTbl">複製全文（不含附表）</button>
+    <button class="ghost" id="share" title="把目前勾選的選項做成連結，傳給同事打開就是同一份例稿">分享這組選項</button>
+    <button class="ghost" id="reset">重設</button>
+    <label class="hint" style="display:inline-flex"><input type="checkbox" id="hideNotes">隱藏說明</label>
+    <span class="count" id="count"></span>
     <span class="legend hint"><span class="b">【　】要填</span><span class="c">｛甲／乙｝擇一</span><span class="d">預設文字，可改</span>灰框＝說明，不會複製</span>
   </div>
+  <details class="help" id="help"><summary>怎麼用（第一次用請看）</summary><ol>
+    <li>左邊從上往下選：書類、被告角色、行為日（打 115/3/22 或 1150322 會自動判斷新舊法時期）、加重態樣、案情。</li>
+    <li>右邊立即出例稿。<span class="b">【　】</span>是要填的空格，<span class="c">｛甲／乙｝</span>要擇一刪掉另一個，<span class="d">藍底</span>是預設文字可直接用或改掉。</li>
+    <li>按「複製全文」或各段的「複製」，貼進漢書。灰框說明不會被複製。</li>
+    <li>附表、證據清單是全形框線表；貼進漢書若跑版，調整左下「每行字數」再複製一次。</li>
+    <li>「分享這組選項」會複製一個連結，同事打開就是同樣的勾選。網頁不存任何案件資料。</li>
+  </ol></details>
   <div id="warns"></div>
   <div id="secs"></div>
 </section>
@@ -90,7 +113,16 @@ const F = window.Fraud;
 const $ = (id) => document.getElementById(id);
 const st = { doc:'indict', role:'help_account', period:'P2', opts:{}, aggr:{}, art43:'', accounts:1, rebut:{}, np:{}, lineW:40, vertical:'auto' };
 F.OPTS.forEach(o => { if (o.def) st.opts[o.id] = true; });
-try { const sv = JSON.parse(localStorage.getItem('fraudSel') || 'null'); if (sv) Object.assign(st, sv); } catch (e) {}
+const DEF = JSON.stringify(st);
+function fromHash(){
+  try { const h = location.hash.replace(/^#s=/, ''); if (!h || h === location.hash) return null; return JSON.parse(decodeURIComponent(escape(atob(h.replace(/-/g,'+').replace(/_/g,'/'))))); } catch (e) { return null; }
+}
+const toHash = (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const hs = fromHash();
+if (hs) Object.assign(st, hs);
+else { try { const sv = JSON.parse(localStorage.getItem('fraudSel') || 'null'); if (sv) Object.assign(st, sv); } catch (e) {} }
+try { if (localStorage.getItem('fraudHelpSeen')) document.getElementById('help').open = false; else { document.getElementById('help').open = true; localStorage.setItem('fraudHelpSeen', '1'); } } catch (e) {}
+try { if (localStorage.getItem('fraudHideNotes') === '1') { document.body.classList.add('nonotes'); document.getElementById('hideNotes').checked = true; } } catch (e) {}
 
 const fill = (sel, arr) => { sel.innerHTML = arr.map(x => `<option value="${x.id}">${x.name}</option>`).join(''); };
 fill($('doc'), F.DOCS); fill($('role'), F.ROLES); fill($('period'), F.PERIODS); fill($('art43'), F.ART43);
@@ -135,7 +167,7 @@ function markGrid(line){
   let out = '', inB = false;
   for (const ch of line.replace(/«|»/g, '')) {
     if (ch === '【') inB = true;
-    out += `<i class="g${inB ? ' b' : ''}">${esc(ch)}</i>`;
+    out += `<i class="g${inB ? ' b' : ''}${ch === '─' ? ' h' : ''}">${esc(ch)}</i>`;
     if (ch === '】') inB = false;
   }
   return out;
@@ -155,17 +187,25 @@ function render(){
   $('warns').innerHTML = cur.warnings.map(w => `<div class="warn">⚠ ${esc(w)}</div>`).join('');
   $('secs').innerHTML = cur.sections.map((x, i) => `<div class="sec"><h2>${esc(x.title)}<button class="ghost" data-i="${i}">複製</button></h2><div class="txt">${mark(x.text)}</div>${x.notes.length ? `<div class="notes">${x.notes.map(n => `<div>${mark(n)}</div>`).join('')}</div>` : ''}</div>`).join('');
   try { localStorage.setItem('fraudSel', JSON.stringify(st)); } catch (e) {}
+  const all = cur.sections.map(x => x.text).join('\n');
+  const nb = (all.match(/【[^】]*】/g) || []).length, nc = (all.match(/｛[^｝]*｝/g) || []).length;
+  $('count').innerHTML = `要填 <b>${nb}</b> 處${nc ? `、擇一 <b>${nc}</b> 處` : ''}`;
+  history.replaceState(null, '', '#s=' + toHash(st));
 }
 function update(){ sync(); render(); }
 
-async function copy(t){
+async function copy(t, msg){
   t = clean(t);
+  $('toast').textContent = msg || '已複製';
   try { await navigator.clipboard.writeText(t); }
   catch (e) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
   const el = $('toast'); el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 1200);
 }
 $('copyAll').onclick = () => copy(cur.sections.map(x => x.text).join('\n'));
 $('copyNoTbl').onclick = () => copy(cur.sections.filter(x => x.title !== '附表').map(x => x.text).join('\n'));
+$('share').onclick = () => copy(location.href.split('#')[0] + '#s=' + toHash(st), '已複製連結');
+$('reset').onclick = () => { Object.keys(st).forEach(k => delete st[k]); Object.assign(st, JSON.parse(DEF)); $('date').value = ''; $('dateMsg').textContent = ''; update(); };
+$('hideNotes').addEventListener('change', e => { document.body.classList.toggle('nonotes', e.target.checked); try { localStorage.setItem('fraudHideNotes', e.target.checked ? '1' : '0'); } catch (x) {} });
 $('secs').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) copy(cur.sections[+b.dataset.i].text); });
 
 ['doc','role','period','art43','vertical'].forEach(id => $(id).addEventListener('change', e => { st[id] = e.target.value; if (id === 'period') { $('date').value = ''; $('dateMsg').textContent = ''; } update(); }));
