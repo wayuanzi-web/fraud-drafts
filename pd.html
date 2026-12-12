@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公共危險例稿（酒駕、毒駕）</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f6f5f1;--panel:#fff;--ink:#222;--mute:#6b6b6b;--line:#dcd9d0;--acc:#1f4e79;--acc2:#e3eefc;--warn:#fde8e6;--warnink:#9b1c12;--note:#f1efe8}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1b1d;--panel:#252528;--ink:#e8e6e1;--mute:#a09d97;--line:#3a3a3e;--acc:#8ab4e8;--acc2:#1f3352;--warn:#4a1d19;--warnink:#ffb4aa;--note:#2e2d2a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+header{padding:10px 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--panel),var(--acc2));display:flex;gap:12px;align-items:center}
+header h1{font-size:18px;margin:0;color:var(--acc)}
+.tabs{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+header{flex-wrap:wrap}header h1{white-space:nowrap}
+.tabs a{white-space:nowrap;padding:4px 12px;border:1px solid var(--line);border-radius:16px;color:var(--acc);text-decoration:none;font-size:14px;background:var(--panel)}
+.tabs a.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+header .ver{color:var(--mute);font-size:13px}
+header .sp{flex:1}
+button{font:inherit;cursor:pointer}
+.b1{padding:6px 14px;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px}
+.ghost{padding:6px 12px;border:1px solid var(--line);background:transparent;color:var(--acc);border-radius:6px}
+.big{font-size:18px;padding:10px 30px;font-weight:700;border-radius:8px;box-shadow:0 2px 6px rgba(31,78,121,.25)}
+
+main.one{display:grid;grid-template-columns:minmax(540px,1.45fr) minmax(340px,1fr);gap:14px;padding:12px 14px;align-items:start}
+@media (max-width:980px){main.one{grid-template-columns:1fr}}
+#inp{position:sticky;top:8px;max-height:calc(100vh - 70px);overflow:auto;display:flex;flex-direction:column;gap:12px}
+#inp>div{border-radius:12px;padding:12px 16px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+#inp h2{font-size:15px;margin:0 0 6px}
+.basic{background:#eaf2fc;border:1px solid #b9cfe9;color:#1d2a38}
+.basic h2{color:#1f4e79}
+.adv{background:#fff8d6;border:1px solid #e8d77a;color:#222}
+.adv h2{color:#5a4a00}
+.tbl{background:#e6f4ea;border:1px solid #9fd0ad;color:#1d2a20}
+.tbl h2{color:#1e6b3a}
+.cntbox{display:flex;align-items:center;gap:3px;font-size:13px}
+.g2,.g3{display:grid;gap:4px 10px;margin:4px 0}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pc{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0}
+.pc input[type=text]{min-width:0;width:5.5em}
+.pc.tc{display:grid;grid-template-columns:minmax(0,max-content) max-content;justify-content:start;align-items:center;gap:2px 12px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--panel)}
+.pc.tc .nm{grid-column:1;grid-row:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pc.tc .cntbox{grid-column:2;white-space:nowrap}
+#inp .pc.tc .no{width:auto;margin-right:.35em}
+@media (max-width:700px){#tbl .g3{grid-template-columns:1fr}}
+.pc.tc .stepper{margin-left:4px;border-left:0;padding-left:0}
+#inp input.wan{width:4em}#inp input.yuan{width:5em}
+#inp .pc label.sue{font-size:13px}
+#inp .cnt{min-width:1.6em;text-align:center}
+@media (prefers-color-scheme:dark){.basic{background:#1c2b3d;border-color:#35506e;color:#e8e6e1}.basic h2{color:#8ab4e8}.adv{background:#3a3418;border-color:#6b5e25;color:#eee}.tbl{background:#18331f;border-color:#2f6b40;color:#e8e6e1}.tbl h2{color:#8fd6a5}.adv h2{color:#f0d97a}}
+.step{margin:0 0 12px}
+.step:last-child{margin-bottom:0}
+.step h3{font-size:14px;margin:0 0 5px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.chip{font-size:14px;padding:4px 11px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;text-align:left}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+select.more{font:inherit;font-size:14px;padding:3px 6px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);max-width:14em}
+select.more.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tl{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.tl button{flex:1;font-size:11px;line-height:1.25;padding:6px 1px;border:0;border-right:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.tl button:last-child{border-right:0}
+.tl button.on{background:var(--acc);color:#fff}
+#inp .row{display:flex;gap:6px;align-items:center;margin:4px 0;flex-wrap:wrap}
+#inp input[type=text],#inp input[type=number]{padding:3px 6px;border:1px solid var(--line);border-radius:5px;font:inherit;font-size:14px;background:var(--panel);color:var(--ink)}
+#inp .no{display:inline-block;width:1.4em;text-align:right;color:var(--mute);font-size:13px}
+#inp .vn{min-width:3.5em}
+#inp .hint{font-size:12px;color:var(--mute)}
+#inp label{font-size:14px}
+#inp label.sue{margin-left:4px}
+.adv select{font:inherit;font-size:13px;padding:2px 4px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--ink);max-width:100%}
+#opts h4{margin:10px 0 3px;font-size:13px;color:var(--mute)}
+#opts label{display:block;margin:2px 0}
+.judge{margin-top:6px;font-size:13px;white-space:pre-wrap}
+.judge:empty{display:none}
+.law{margin-top:6px;background:var(--acc2);border-radius:6px;padding:8px 10px;font-size:13px;color:var(--ink)}
+.law ul{margin:2px 0 0;padding-left:18px}
+#out{min-width:0}
+.bar{display:flex;gap:8px;align-items:center;position:sticky;top:0;z-index:5;background:var(--bg);padding:2px 0 8px}
+.bar .sum{flex:1;color:var(--mute);font-size:13px}
+.warn{background:var(--warn);color:var(--warnink);padding:6px 10px;border-radius:6px;margin-bottom:8px;font-size:13px}
+.pagewrap{overflow:auto;max-height:calc(100vh - 128px);border:1px solid var(--line);background:#fff;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.pvpage{width:max-content;min-width:28em;background:#fff;color:#000;padding:20px;font:16px/1.75 "DFKai-SB","BiauKai","標楷體","TW-Kai","KaiTi","Noto Serif TC",serif;text-align:justify}
+.pvpage td{box-sizing:border-box;border:1px solid #000;padding:.125em .25em;vertical-align:top;line-height:1.5}
+.pvpage>div{width:28em}
+.pvpage table{table-layout:fixed;border-collapse:collapse;margin:4px 0;font-size:inherit;line-height:1.5}
+details.notes{margin-top:12px;background:var(--note);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--mute)}
+details.notes summary{cursor:pointer}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);max-width:560px;width:calc(100% - 32px);padding:16px 20px}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog label{display:block;font-size:13px;margin:8px 0 0;color:var(--mute)}
+dialog input,dialog textarea,dialog select{display:block;width:100%;margin-top:2px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+dialog details{margin-top:10px}
+dialog summary{cursor:pointer;font-weight:700}
+.warnline{margin:0 0 6px;padding:4px 8px;font-size:13px;color:#8a4b00;background:#fff4e0;border-radius:4px}
+.notice{margin-top:14px;padding:8px 10px;background:var(--note);border-radius:6px;font-size:13px;color:var(--mute)}
+.dlgbar{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.toast{position:fixed;bottom:16px;right:16px;background:var(--acc);color:#fff;padding:8px 14px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.judge:empty{display:none}
+[hidden]{display:none!important}
+.stepper{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding-left:8px;border-left:1px solid var(--line);vertical-align:middle;line-height:1}
+.chip.step{position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:28px;height:28px;min-width:28px;padding:0;margin:0;border-radius:50%;font-size:0;line-height:0;vertical-align:middle;flex:none}
+.chip.step::before,.chip.step.plus::after{content:"";position:absolute;left:50%;top:50%;background:currentColor;border-radius:1px}
+.chip.step::before{width:12px;height:2px;margin:-1px 0 0 -6px}
+.chip.step.plus::after{width:2px;height:12px;margin:-6px 0 0 -1px}
+.chip.step:disabled{opacity:.35;cursor:default}
+.stepper .cnt{line-height:28px}
+.whybox{margin-top:6px;font-size:13px;color:var(--ink)}.whybox>div{margin:3px 0}
+details.qa{display:inline-block;vertical-align:top;margin-left:4px}
+details.qa>summary{list-style:none;display:inline-block;width:1.35em;height:1.35em;line-height:1.35em;text-align:center;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;cursor:pointer}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa[open]{display:block;margin:4px 0}
+details.qa>div{margin-top:4px;padding:6px 9px;background:var(--panel);border:1px solid var(--line);border-radius:6px;font-size:12.5px;line-height:1.55;color:var(--ink);font-weight:400;white-space:pre-line;text-align:left}
+h2 details.qa,h3 details.qa,label details.qa{font-size:12px}
+@media print{details.qa{display:none!important}}
+.faq{background:#f1edf8;border:1px solid #cdbfe6;color:#222}
+.faq h2{color:#4a2f7a}
+details.fq{border-top:1px solid #ddd2ee;padding:6px 0}
+details.fq:first-child{border-top:0}
+details.fq>summary{cursor:pointer;font-size:14px;font-weight:600;color:#3b2a63;list-style:none;padding-left:1.2em;position:relative}
+details.fq>summary::-webkit-details-marker{display:none}
+details.fq>summary::before{content:"";position:absolute;left:.2em;top:.45em;border:5px solid transparent;border-left:6px solid #6a4fa3;border-right:0}
+details.fq[open]>summary::before{transform:rotate(90deg);transform-origin:3px 5px}
+details.fq>div{margin:6px 0 2px 1.2em;padding:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:6px;font-size:13px;line-height:1.6;color:var(--ink)}
+details.fq>div>p{margin:3px 0;white-space:pre-wrap}
+details.fq>div>p.fin{font-weight:700;margin-top:6px}
+@media (prefers-color-scheme:dark){.faq{background:#2a2438;border-color:#4b3f66;color:#e8e6e1}.faq h2{color:#c7b3f0}details.fq>summary{color:#d9ccf5}details.fq{border-top-color:#3d3452}}
+.why{font-size:12.5px;color:var(--mute);margin:4px 0}
+.blk{background:var(--warn);color:var(--warnink);padding:10px 12px;border-radius:6px;font:15px/1.7 system-ui,sans-serif;width:auto}
+#inp input.bac{width:4.5em}#inp input.nm{width:6em}#inp input.conc{width:5.5em}
+</style>
+</head>
+<body>
+<header><h1>例稿</h1><nav class="tabs"><a href="index.html">詐欺</a><a class="on" href="pd.html" aria-current="page">公共危險（酒駕、毒駕）</a></nav><span class="ver" id="ver"></span><span class="sp"></span><button class="ghost" id="setBtn" type="button">設定</button></header>
+<main class="one">
+<aside id="inp">
+  <div class="basic">
+    <h2 style="display:flex;align-items:center">基本（填完就有完整書類）<span id="q_copy"></span><span style="flex:1"></span><button class="ghost" id="newCase" type="button" style="font-size:13px;padding:2px 10px">新案（清除）</button></h2>
+    <div class="step"><h3>1. 書類<span id="q_doc"></span></h3><div class="chips" id="doc"></div></div>
+    <div class="step"><h3>2. 酒駕或毒駕<span id="q_kind"></span></h3><div id="kind"></div></div>
+    <div class="step"><h3>3. 犯罪時間（行為日）<span id="q_time"></span></h3><div class="tl" id="tl"></div><div class="row">或輸入日期 <input type="text" id="date" placeholder="民國年/月/日" size="10"> <span class="hint" id="dateMsg"></span></div><div id="warns"></div><div class="whybox" id="lawNow"></div></div>
+    <div class="step"><h3>4. 被告<span id="q_def"></span></h3><div id="def"></div></div>
+    <div class="step"><h3>5. 查獲經過<span id="q_event"></span></h3><div id="event"></div></div>
+    <div class="step"><h3>6. 車輛<span id="q_veh"></span></h3><div id="veh"></div></div>
+    <div class="step"><h3>7. 移送機關（案經…偵辦）<span id="q_pol"></span></h3><div id="pol"></div></div>
+    <div class="step" id="docStep"><h3><span id="dHead">8. 被告態度</span><span id="q_dopt"></span></h3><div id="dopt"></div></div>
+  </div>
+  <details class="notes" id="notes"><summary>提醒（不會複製）</summary><div id="noteList"></div></details>
+  <div class="faq">
+    <h2>說明：本案為什麼這樣寫（點問題看理由）</h2>
+    <div id="faq"></div>
+  </div>
+</aside>
+<section id="out">
+  <div class="bar"><button class="b1 big" id="copy" type="button" title="複製全文，貼到書類系統">複製全文</button><span class="sum" id="sum"></span><button class="ghost" id="zoomOut" type="button" title="縮小">－</button><span class="hint" id="zoomTxt"></span><button class="ghost" id="zoomIn" type="button" title="放大">＋</button></div>
+  <div class="warnline">例稿僅供參考，法條、事實、刑度請自行核對後使用。</div>
+  <div class="pagewrap"><div class="pvpage" id="page"></div></div>
+</section>
+</main>
+<dialog id="set">
+  <b>設定</b>
+  <label>單位<span id="q_unit"></span></label><div class="chips" id="unit"></div>
+  <details class="hf"><summary>表頭、結尾</summary>
+    <label>案由行（空白就不放）<input id="hf_cause"></label>
+    <label>機關名稱<input id="hf_office"></label>
+    <label>案號行（靠右；空白就不放）<input id="hf_caseNo"></label>
+    <label>法院名稱（「此致」後面那行）<input id="hf_court"></label>
+    <label>簡易庭名稱<input id="hf_courtSimple"></label>
+    <label>被告欄<textarea id="hf_party" rows="4"></textarea></label>
+    <label>日期、檢察官署名（空白就不放）<textarea id="hf_foot" rows="2"></textarea></label>
+    <label>不起訴：第二行署名（有填才放）<input id="hf_second"></label>
+    <label>正本、書記官（有填才放）<textarea id="hf_clerk" rows="3"></textarea></label>
+    <label>未填的空格顯示為<select id="hf_blank"><option>○</option><option>【　】</option><option>空白</option></select></label>
+    <label>所犯法條標題<input id="hf_lawHead"></label>
+    <button class="ghost" id="hf_reset" type="button" style="margin-top:8px">還原預設</button>
+  </details>
+  <div class="notice"><b>注意事項</b><br>本工具為私人製作，不代表任何機關立場。例稿不含個人資料。產出內容僅供參考，使用者應自行核對事實及法律適用，並自負其責；法律修正後，應自行調整。</div>
+  <div class="dlgbar"><span class="ver" id="ver2"></span><button class="b1" id="setClose" type="button">關閉</button></div>
+</dialog>
+<div class="toast" id="toast">已複製</div>
+<script src="pd-engine.js"></script>
+<script src="pd.js"></script>
+</body>
+</html>
